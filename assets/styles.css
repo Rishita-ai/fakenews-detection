@@ -1,0 +1,292 @@
+/* =====================================================================
+   Fake News Detection — Velvet Purple stylesheet
+   --------------------------------------------------------------------
+   Premium dark glassmorphism aesthetic, tightened for readability,
+   responsive layout, and consistent typography.
+   =====================================================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --bg:           #0B0517;
+    --bg-2:         #150A2A;
+    --panel:        rgba(28, 18, 54, 0.55);
+    --panel-strong: rgba(40, 22, 78, 0.78);
+    --stroke:       rgba(176, 122, 255, 0.18);
+    --stroke-soft:  rgba(176, 122, 255, 0.10);
+    --primary:      #B07AFF;
+    --primary-alt:  #7A3CFF;
+    --accent:       #FF4FD8;
+    --ok:           #52E5A4;
+    --danger:       #FF6B81;
+    --warn:         #FFC857;
+    --text:         #E9DDFF;
+    --text-dim:     #B7A6D8;
+    --text-mute:    #8A7AAE;
+}
+
+/* ---------- Global ---------------------------------------------------- */
+html, body, [class*="css"] {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    color: var(--text);
+}
+
+.stApp {
+    background:
+        radial-gradient(1100px 600px at 12% -10%, rgba(176,122,255,0.16), transparent 60%),
+        radial-gradient(900px 600px at 110% 10%, rgba(255,79,216,0.12), transparent 60%),
+        linear-gradient(180deg, #0B0517 0%, #0A0414 100%);
+    background-attachment: fixed;
+}
+
+.block-container {
+    padding-top: 1.6rem !important;
+    padding-bottom: 3rem !important;
+    max-width: 1280px;
+}
+
+/* ---------- Headings -------------------------------------------------- */
+h1, h2, h3, h4, h5 { font-family: 'Outfit', sans-serif; letter-spacing: -0.01em; }
+h1 { font-weight: 800; }
+h2 { font-weight: 700; }
+h3 { font-weight: 600; }
+
+/* ---------- Hero ------------------------------------------------------ */
+.hero {
+    position: relative;
+    padding: 2.2rem 2.4rem 2rem 2.4rem;
+    border-radius: 22px;
+    border: 1px solid var(--stroke);
+    background:
+        radial-gradient(600px 280px at 20% 0%, rgba(176,122,255,0.22), transparent 60%),
+        radial-gradient(500px 260px at 95% 100%, rgba(255,79,216,0.16), transparent 60%),
+        linear-gradient(135deg, rgba(28,18,54,0.72), rgba(15,8,33,0.85));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    margin-bottom: 1.6rem;
+    overflow: hidden;
+}
+.hero::before {
+    content: "";
+    position: absolute; inset: -2px;
+    border-radius: 22px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(176,122,255,0.5), rgba(255,79,216,0.0) 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+}
+.hero-eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 0.32rem 0.72rem;
+    border: 1px solid var(--stroke);
+    border-radius: 999px;
+    background: rgba(176,122,255,0.06);
+    margin-bottom: 0.9rem;
+}
+.hero-title {
+    font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+    line-height: 1.05;
+    margin: 0 0 0.6rem 0;
+    background: linear-gradient(120deg, #E9DDFF 0%, #B07AFF 45%, #FF4FD8 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+}
+.hero-sub {
+    color: var(--text-dim);
+    font-size: 1rem;
+    max-width: 760px;
+    margin: 0;
+}
+
+/* ---------- Glass panel ---------------------------------------------- */
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--stroke);
+    border-radius: 18px;
+    padding: 1.4rem 1.5rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    margin-bottom: 1.1rem;
+}
+
+.section-title {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+    margin: 0 0 0.9rem 0;
+}
+
+/* ---------- Text input ----------------------------------------------- */
+.stTextArea textarea {
+    background: rgba(15, 8, 33, 0.65) !important;
+    border: 1px solid var(--stroke) !important;
+    color: var(--text) !important;
+    border-radius: 14px !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    min-height: 200px !important;
+    padding: 0.9rem 1rem !important;
+}
+.stTextArea textarea:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(176,122,255,0.18) !important;
+}
+.stTextArea textarea::placeholder { color: var(--text-mute) !important; }
+
+/* ---------- Buttons --------------------------------------------------- */
+.stButton > button {
+    background: linear-gradient(135deg, var(--primary-alt), var(--accent)) !important;
+    color: white !important;
+    font-weight: 600 !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    padding: 0.65rem 1.4rem !important;
+    box-shadow: 0 8px 28px rgba(122,60,255,0.32) !important;
+    transition: transform 120ms ease, box-shadow 200ms ease !important;
+    letter-spacing: 0.01em;
+}
+.stButton > button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 36px rgba(255,79,216,0.32) !important;
+}
+.stButton > button:focus { outline: none !important; }
+
+.stButton > button[kind="secondary"] {
+    background: rgba(176,122,255,0.10) !important;
+    border: 1px solid var(--stroke) !important;
+    box-shadow: none !important;
+    color: var(--text) !important;
+}
+
+/* ---------- Selectbox ------------------------------------------------- */
+.stSelectbox > div > div {
+    background: rgba(15, 8, 33, 0.65) !important;
+    border: 1px solid var(--stroke) !important;
+    border-radius: 12px !important;
+    color: var(--text) !important;
+}
+
+/* ---------- Verdict card --------------------------------------------- */
+.verdict {
+    border-radius: 18px;
+    padding: 1.6rem 1.7rem;
+    border: 1px solid var(--stroke);
+    backdrop-filter: blur(10px);
+    margin-bottom: 1rem;
+}
+.verdict.fake {
+    background: linear-gradient(135deg, rgba(255,107,129,0.18), rgba(120,18,50,0.30));
+    box-shadow: 0 0 0 1px rgba(255,107,129,0.25), 0 20px 60px rgba(255,107,129,0.18);
+}
+.verdict.real {
+    background: linear-gradient(135deg, rgba(82,229,164,0.16), rgba(20,80,60,0.30));
+    box-shadow: 0 0 0 1px rgba(82,229,164,0.25), 0 20px 60px rgba(82,229,164,0.16);
+}
+.verdict .label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--text-dim);
+    margin-bottom: 0.4rem;
+}
+.verdict .value {
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1.05;
+    margin: 0;
+}
+.verdict.fake .value { color: #FF8FA3; }
+.verdict.real .value { color: #6FECB4; }
+.verdict .meta {
+    margin-top: 0.6rem;
+    color: var(--text-dim);
+    font-size: 0.94rem;
+}
+
+/* ---------- Metric cards --------------------------------------------- */
+.metric-card {
+    background: var(--panel);
+    border: 1px solid var(--stroke);
+    border-radius: 14px;
+    padding: 0.9rem 1.1rem;
+    height: 100%;
+}
+.metric-card .label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--text-mute);
+    margin-bottom: 0.35rem;
+}
+.metric-card .value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* ---------- Sidebar --------------------------------------------------- */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, rgba(15,8,33,0.92), rgba(11,5,23,0.96)) !important;
+    border-right: 1px solid var(--stroke);
+}
+section[data-testid="stSidebar"] .block-container { padding-top: 1.2rem; }
+
+.sb-brand {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.4rem 0 1rem 0;
+    border-bottom: 1px solid var(--stroke);
+    margin-bottom: 1rem;
+}
+.sb-brand .logo {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary-alt), var(--accent));
+    display: grid; place-items: center;
+    box-shadow: 0 6px 18px rgba(176,122,255,0.4);
+    font-weight: 800;
+    color: white;
+}
+.sb-brand .name { font-weight: 700; font-size: 1.05rem; }
+.sb-brand .tag  { font-size: 0.72rem; color: var(--text-mute); letter-spacing: 0.18em; text-transform: uppercase; }
+
+.sb-pill {
+    display: inline-block;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    border: 1px solid var(--stroke);
+    background: rgba(176,122,255,0.10);
+    color: var(--text-dim);
+    margin-bottom: 0.3rem;
+}
+
+/* ---------- Dataframe ------------------------------------------------- */
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--stroke);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* ---------- Alerts ---------------------------------------------------- */
+.stAlert {
+    border-radius: 12px !important;
+    border: 1px solid var(--stroke) !important;
+}
+
+/* ---------- Hide Streamlit chrome ------------------------------------ */
+#MainMenu, header, footer { visibility: hidden; }
+
+/* ---------- Responsive ----------------------------------------------- */
+@media (max-width: 900px) {
+    .hero { padding: 1.6rem 1.4rem; }
+    .hero-title { font-size: 1.8rem; }
+    .verdict .value { font-size: 1.5rem; }
+}

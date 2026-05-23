@@ -1,0 +1,23 @@
+# =====================================================================
+# Fake News Detection Using NLP — locked, mutually compatible versions
+# =====================================================================
+# This stack is intentionally pinned to eliminate the
+#   "numpy.dtype size changed, may indicate binary incompatibility"
+# error caused by mixed numpy 1.x / 2.x pickles. All four scientific
+# wheels below are built against the same numpy ABI.
+#
+# Install:
+#   pip install -r requirements.txt
+# Run:
+#   python train_model.py        (only if models/ is empty)
+#   streamlit run app.py
+# =====================================================================
+
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.3
+scikit-learn==1.5.2
+joblib==1.4.2
+
+streamlit==1.39.0
+plotly==5.24.1
